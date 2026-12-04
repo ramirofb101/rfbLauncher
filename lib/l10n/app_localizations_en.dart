@@ -492,6 +492,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get networkIndicator => 'Network Indicator';
 
   @override
+  String get weather => 'Weather';
+
+  @override
+  String get weatherCity => 'City';
+
+  @override
+  String get weatherCityNotSet => 'Not set';
+
+  @override
+  String get weatherCelsius => 'Celsius (°C)';
+
+  @override
+  String get weatherFahrenheit => 'Fahrenheit (°F)';
+
+  @override
+  String get weatherSearchCity => 'Search city';
+
+  @override
+  String get weatherSearchCityHelp => 'Type a city name and press OK';
+
+  @override
+  String get weatherSelectCity => 'Select your city';
+
+  @override
+  String get weatherCityNotFound => 'No cities found. Try another name.';
+
+  @override
+  String get weatherSearchFailed => 'Could not search for cities. Check your internet connection.';
+
+  @override
   String get customName => 'Custom Name';
 
   @override

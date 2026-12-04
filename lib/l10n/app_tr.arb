@@ -218,5 +218,15 @@
     "redditSubredditAdded": "Subreddit eklendi",
     "redditSubredditInvalid": "Lütfen geçerli bir subreddit adı girin",
     "redditWallpaperUpdated": "Duvar kağıdı başarıyla güncellendi",
-    "redditWallpaperFailed": "Duvar kağıdı alınamadı. Sorun devam ederse ayarlardan bir Reddit İstemci Kimliği girin."
+    "redditWallpaperFailed": "Duvar kağıdı alınamadı. Sorun devam ederse ayarlardan bir Reddit İstemci Kimliği girin.",
+    "weather": "Hava durumu",
+    "weatherCity": "Şehir",
+    "weatherCityNotSet": "Ayarlanmadı",
+    "weatherCelsius": "Santigrat (°C)",
+    "weatherFahrenheit": "Fahrenhayt (°F)",
+    "weatherSearchCity": "Şehir ara",
+    "weatherSearchCityHelp": "Bir şehir adı yazıp onaylayın",
+    "weatherSelectCity": "Şehrinizi seçin",
+    "weatherCityNotFound": "Şehir bulunamadı. Başka bir ad deneyin.",
+    "weatherSearchFailed": "Şehirler aranamadı. İnternet bağlantınızı kontrol edin."
 }

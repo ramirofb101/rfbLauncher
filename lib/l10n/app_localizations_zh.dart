@@ -483,6 +483,36 @@ class AppLocalizationsZh extends AppLocalizations {
   String get networkIndicator => '网络指示器';
 
   @override
+  String get weather => '天气';
+
+  @override
+  String get weatherCity => '城市';
+
+  @override
+  String get weatherCityNotSet => '未设置';
+
+  @override
+  String get weatherCelsius => '摄氏度 (°C)';
+
+  @override
+  String get weatherFahrenheit => '华氏度 (°F)';
+
+  @override
+  String get weatherSearchCity => '搜索城市';
+
+  @override
+  String get weatherSearchCityHelp => '输入城市名称后按确定';
+
+  @override
+  String get weatherSelectCity => '选择你的城市';
+
+  @override
+  String get weatherCityNotFound => '未找到城市，请尝试其他名称。';
+
+  @override
+  String get weatherSearchFailed => '无法搜索城市，请检查网络连接。';
+
+  @override
   String get customName => '自定义名称';
 
   @override

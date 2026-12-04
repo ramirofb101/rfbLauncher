@@ -275,5 +275,15 @@
     "redditSubredditAdded": "Subreddit añadido",
     "redditSubredditInvalid": "Introduce un nombre de subreddit válido",
     "redditWallpaperUpdated": "Fondo de pantalla actualizado con éxito",
-    "redditWallpaperFailed": "Error al obtener el fondo. Si persiste, añade un ID de cliente de Reddit en los ajustes."
+    "redditWallpaperFailed": "Error al obtener el fondo. Si persiste, añade un ID de cliente de Reddit en los ajustes.",
+    "weather": "Clima",
+    "weatherCity": "Ciudad",
+    "weatherCityNotSet": "Sin configurar",
+    "weatherCelsius": "Celsius (°C)",
+    "weatherFahrenheit": "Fahrenheit (°F)",
+    "weatherSearchCity": "Buscar ciudad",
+    "weatherSearchCityHelp": "Escribe el nombre de una ciudad y presiona OK",
+    "weatherSelectCity": "Elige tu ciudad",
+    "weatherCityNotFound": "No se encontraron ciudades. Prueba con otro nombre.",
+    "weatherSearchFailed": "No se pudo buscar ciudades. Revisa tu conexión a internet."
 }

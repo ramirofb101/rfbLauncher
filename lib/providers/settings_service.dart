@@ -49,6 +49,15 @@ const String _watchNextBigPictureMode = "watch_next_big_picture_mode";
 const String _watchNextHideProgramsWithoutImages = "watch_next_hide_programs_without_images";
 const String _watchNextMaxItems = "watch_next_max_items";
 const String _watchNextExcludedPackages = "watch_next_excluded_packages";
+const String _showWeatherInStatusBar = "show_weather_in_status_bar";
+const String _weatherCityName = "weather_city_name";
+const String _weatherLatitude = "weather_latitude";
+const String _weatherLongitude = "weather_longitude";
+const String _weatherUnit = "weather_unit";
+
+// Weather temperature units
+const String WEATHER_UNIT_CELSIUS = "celsius";
+const String WEATHER_UNIT_FAHRENHEIT = "fahrenheit";
 
 const List<int> WATCH_NEXT_MAX_ITEMS_OPTIONS = [0, 5, 10, 15, 20, 25, 30, 50];
 const String _dockDarkBackground = "dock_dark_background";
@@ -126,6 +135,17 @@ class SettingsService extends ChangeNotifier {
   bool get showWifiWidgetInStatusBar => _sharedPreferences.getBool(_showWifiWidgetInStatusBar) ?? false;
 
   bool get showNetworkIndicatorInStatusBar => _sharedPreferences.getBool(_showNetworkIndicatorInStatusBar) ?? true;
+
+  bool get showWeatherInStatusBar => _sharedPreferences.getBool(_showWeatherInStatusBar) ?? false;
+
+  String? get weatherCityName => _sharedPreferences.getString(_weatherCityName);
+
+  double? get weatherLatitude => _sharedPreferences.getDouble(_weatherLatitude);
+
+  double? get weatherLongitude => _sharedPreferences.getDouble(_weatherLongitude);
+
+  /// Celsius unless the user picked Fahrenheit.
+  String get weatherUnit => _sharedPreferences.getString(_weatherUnit) ?? WEATHER_UNIT_CELSIUS;
 
   String get accentColorHex => _sharedPreferences.getString(_accentColor) ?? ACCENT_COLOR_WHITE;
 
@@ -247,6 +267,24 @@ class SettingsService extends ChangeNotifier {
 
   Future<void> setShowNetworkIndicatorInStatusBar(bool show) async {
     return set(_showNetworkIndicatorInStatusBar, show);
+  }
+
+  Future<void> setShowWeatherInStatusBar(bool show) async {
+    return set(_showWeatherInStatusBar, show);
+  }
+
+  Future<void> setWeatherLocation(String name, double latitude, double longitude) async {
+    await Future.wait([
+      _sharedPreferences.setString(_weatherCityName, name),
+      _sharedPreferences.setDouble(_weatherLatitude, latitude),
+      _sharedPreferences.setDouble(_weatherLongitude, longitude),
+    ]);
+    notifyListeners();
+  }
+
+  Future<void> setWeatherUnit(String unit) async {
+    await _sharedPreferences.setString(_weatherUnit, unit);
+    notifyListeners();
   }
 
   Future<void> setAccentColor(String colorHex) async {

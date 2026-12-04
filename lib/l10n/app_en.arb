@@ -374,5 +374,15 @@
           "type": "String"
         }
       }
-    }
+    },
+    "weather": "Weather",
+    "weatherCity": "City",
+    "weatherCityNotSet": "Not set",
+    "weatherCelsius": "Celsius (°C)",
+    "weatherFahrenheit": "Fahrenheit (°F)",
+    "weatherSearchCity": "Search city",
+    "weatherSearchCityHelp": "Type a city name and press OK",
+    "weatherSelectCity": "Select your city",
+    "weatherCityNotFound": "No cities found. Try another name.",
+    "weatherSearchFailed": "Could not search for cities. Check your internet connection."
 }

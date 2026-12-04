@@ -255,5 +255,15 @@
   "brightnessSlotDay": "上午 9 点 - 下午 3 点",
   "brightnessSlotAfternoon": "下午 3 点 - 下午 6 点",
   "brightnessSlotEvening": "下午 6 点 - 晚上 10 点",
-  "brightnessSlotNight": "夜间 10 点 - 早上 6 点"
+  "brightnessSlotNight": "夜间 10 点 - 早上 6 点",
+    "weather": "天气",
+    "weatherCity": "城市",
+    "weatherCityNotSet": "未设置",
+    "weatherCelsius": "摄氏度 (°C)",
+    "weatherFahrenheit": "华氏度 (°F)",
+    "weatherSearchCity": "搜索城市",
+    "weatherSearchCityHelp": "输入城市名称后按确定",
+    "weatherSelectCity": "选择你的城市",
+    "weatherCityNotFound": "未找到城市，请尝试其他名称。",
+    "weatherSearchFailed": "无法搜索城市，请检查网络连接。"
 }

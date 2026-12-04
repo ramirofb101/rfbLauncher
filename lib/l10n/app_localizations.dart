@@ -1010,6 +1010,66 @@ abstract class AppLocalizations {
   /// **'Network Indicator'**
   String get networkIndicator;
 
+  /// No description provided for @weather.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather'**
+  String get weather;
+
+  /// No description provided for @weatherCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get weatherCity;
+
+  /// No description provided for @weatherCityNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get weatherCityNotSet;
+
+  /// No description provided for @weatherCelsius.
+  ///
+  /// In en, this message translates to:
+  /// **'Celsius (°C)'**
+  String get weatherCelsius;
+
+  /// No description provided for @weatherFahrenheit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fahrenheit (°F)'**
+  String get weatherFahrenheit;
+
+  /// No description provided for @weatherSearchCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Search city'**
+  String get weatherSearchCity;
+
+  /// No description provided for @weatherSearchCityHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a city name and press OK'**
+  String get weatherSearchCityHelp;
+
+  /// No description provided for @weatherSelectCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your city'**
+  String get weatherSelectCity;
+
+  /// No description provided for @weatherCityNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No cities found. Try another name.'**
+  String get weatherCityNotFound;
+
+  /// No description provided for @weatherSearchFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not search for cities. Check your internet connection.'**
+  String get weatherSearchFailed;
+
   /// No description provided for @customName.
   ///
   /// In en, this message translates to:

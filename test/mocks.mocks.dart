@@ -1896,6 +1896,44 @@ class MockSettingsService extends _i1.Mock implements _i18.SettingsService {
       ) as bool);
 
   @override
+  bool get showWeatherInStatusBar => (super.noSuchMethod(
+        Invocation.getter(#showWeatherInStatusBar),
+        returnValue: false,
+        returnValueForMissingStub: false,
+      ) as bool);
+
+  @override
+  String? get weatherCityName => (super.noSuchMethod(
+        Invocation.getter(#weatherCityName),
+        returnValueForMissingStub: null,
+      ) as String?);
+
+  @override
+  double? get weatherLatitude => (super.noSuchMethod(
+        Invocation.getter(#weatherLatitude),
+        returnValueForMissingStub: null,
+      ) as double?);
+
+  @override
+  double? get weatherLongitude => (super.noSuchMethod(
+        Invocation.getter(#weatherLongitude),
+        returnValueForMissingStub: null,
+      ) as double?);
+
+  @override
+  String get weatherUnit => (super.noSuchMethod(
+        Invocation.getter(#weatherUnit),
+        returnValue: _i19.dummyValue<String>(
+          this,
+          Invocation.getter(#weatherUnit),
+        ),
+        returnValueForMissingStub: _i19.dummyValue<String>(
+          this,
+          Invocation.getter(#weatherUnit),
+        ),
+      ) as String);
+
+  @override
   String get accentColorHex => (super.noSuchMethod(
         Invocation.getter(#accentColorHex),
         returnValue: _i19.dummyValue<String>(
@@ -2359,6 +2397,46 @@ class MockSettingsService extends _i1.Mock implements _i18.SettingsService {
         Invocation.method(
           #setShowNetworkIndicatorInStatusBar,
           [show],
+        ),
+        returnValue: _i10.Future<void>.value(),
+        returnValueForMissingStub: _i10.Future<void>.value(),
+      ) as _i10.Future<void>);
+
+  @override
+  _i10.Future<void> setShowWeatherInStatusBar(bool? show) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #setShowWeatherInStatusBar,
+          [show],
+        ),
+        returnValue: _i10.Future<void>.value(),
+        returnValueForMissingStub: _i10.Future<void>.value(),
+      ) as _i10.Future<void>);
+
+  @override
+  _i10.Future<void> setWeatherLocation(
+    String? name,
+    double? latitude,
+    double? longitude,
+  ) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #setWeatherLocation,
+          [
+            name,
+            latitude,
+            longitude,
+          ],
+        ),
+        returnValue: _i10.Future<void>.value(),
+        returnValueForMissingStub: _i10.Future<void>.value(),
+      ) as _i10.Future<void>);
+
+  @override
+  _i10.Future<void> setWeatherUnit(String? unit) => (super.noSuchMethod(
+        Invocation.method(
+          #setWeatherUnit,
+          [unit],
         ),
         returnValue: _i10.Future<void>.value(),
         returnValueForMissingStub: _i10.Future<void>.value(),

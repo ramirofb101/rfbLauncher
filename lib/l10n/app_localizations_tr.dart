@@ -494,6 +494,36 @@ class AppLocalizationsTr extends AppLocalizations {
   String get networkIndicator => 'Ağ göstergesi';
 
   @override
+  String get weather => 'Hava durumu';
+
+  @override
+  String get weatherCity => 'Şehir';
+
+  @override
+  String get weatherCityNotSet => 'Ayarlanmadı';
+
+  @override
+  String get weatherCelsius => 'Santigrat (°C)';
+
+  @override
+  String get weatherFahrenheit => 'Fahrenhayt (°F)';
+
+  @override
+  String get weatherSearchCity => 'Şehir ara';
+
+  @override
+  String get weatherSearchCityHelp => 'Bir şehir adı yazıp onaylayın';
+
+  @override
+  String get weatherSelectCity => 'Şehrinizi seçin';
+
+  @override
+  String get weatherCityNotFound => 'Şehir bulunamadı. Başka bir ad deneyin.';
+
+  @override
+  String get weatherSearchFailed => 'Şehirler aranamadı. İnternet bağlantınızı kontrol edin.';
+
+  @override
   String get customName => 'Özel ad';
 
   @override

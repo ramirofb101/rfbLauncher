@@ -255,5 +255,15 @@
   "brightnessSlotDay": "9:00–15:00",
   "brightnessSlotAfternoon": "15:00–18:00",
   "brightnessSlotEvening": "18:00–22:00",
-  "brightnessSlotNight": "22:00–6:00"
+  "brightnessSlotNight": "22:00–6:00",
+    "weather": "Thời tiết",
+    "weatherCity": "Thành phố",
+    "weatherCityNotSet": "Chưa đặt",
+    "weatherCelsius": "Độ C (°C)",
+    "weatherFahrenheit": "Độ F (°F)",
+    "weatherSearchCity": "Tìm thành phố",
+    "weatherSearchCityHelp": "Nhập tên thành phố rồi nhấn OK",
+    "weatherSelectCity": "Chọn thành phố của bạn",
+    "weatherCityNotFound": "Không tìm thấy thành phố nào. Hãy thử tên khác.",
+    "weatherSearchFailed": "Không thể tìm thành phố. Hãy kiểm tra kết nối internet."
 }

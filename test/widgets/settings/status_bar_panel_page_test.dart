@@ -43,6 +43,13 @@ void main() {
       expect(find.text('Automatically hide status bar'), findsOneWidget);
     });
 
+    testWidgets('lists the weather settings entry', (tester) async {
+      await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
+
+      expect(find.text('Weather'), findsOneWidget);
+    });
+
     testWidgets('toggling hideStatusBarInGrid calls setHideStatusBarInGrid', (tester) async {
       await tester.pumpWidget(createTestWidget());
       await tester.pumpAndSettle();

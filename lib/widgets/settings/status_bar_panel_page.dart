@@ -17,6 +17,8 @@
  */
 
 import 'package:arclauncher/widgets/rounded_switch_list_tile.dart';
+import 'package:arclauncher/widgets/settings/focusable_settings_tile.dart';
+import 'package:arclauncher/widgets/settings/weather_panel_page.dart';
 import 'package:arclauncher/widgets/settings/settings_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -76,6 +78,12 @@ class StatusBarPanelPage extends StatelessWidget {
                   onChanged: (value) => settingsService.setShowNetworkIndicatorInStatusBar(value),
                   title: Text(localizations.networkIndicator),
                   secondary: Icon(Icons.signal_wifi_4_bar)
+                ),
+                FocusableSettingsTile(
+                  showChevron: true,
+                  leading: const Icon(Icons.wb_sunny_outlined),
+                  title: Text(localizations.weather, style: Theme.of(context).textTheme.bodyMedium),
+                  onPressed: () => Navigator.of(context).pushNamed(WeatherPanelPage.routeName),
                 ),
               ],
             ),

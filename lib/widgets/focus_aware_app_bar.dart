@@ -9,6 +9,7 @@ import 'app_bar_focus_ring.dart';
 import 'daily_wifi_usage_widget.dart';
 import 'date_time_widget.dart';
 import 'network_widget.dart';
+import 'weather_widget.dart';
 
 class FocusAwareAppBar extends StatefulWidget implements PreferredSizeWidget
 {
@@ -147,11 +148,13 @@ class FocusAwareAppBarState extends State<FocusAwareAppBar>
                   ({
                     bool showDateInStatusBar,
                     bool showTimeInStatusBar,
+                    bool showWeatherInStatusBar,
                     String dateFormat,
                     String timeFormat })>(
                 selector: (context, service) => (
                 showDateInStatusBar: service.showDateInStatusBar,
                 showTimeInStatusBar: service.showTimeInStatusBar,
+                showWeatherInStatusBar: service.showWeatherInStatusBar,
                 dateFormat: service.dateFormat,
                 timeFormat: service.timeFormat),
                 builder: (context, dateTimeSettings, _) {
@@ -165,30 +168,41 @@ class FocusAwareAppBarState extends State<FocusAwareAppBar>
                     ],
                   );
 
+                  final items = <Widget>[
+                    // Weather
+                    if (dateTimeSettings.showWeatherInStatusBar)
+                      WeatherWidget(
+                        key: const Key("statusbar_weather"),
+                        textStyle: textStyle,
+                      ),
+
+                    // Date
+                    if (dateTimeSettings.showDateInStatusBar)
+                      DateTimeWidget(
+                        dateTimeSettings.dateFormat,
+                        key: const Key("statusbar_date"),
+                        updateInterval: const Duration(minutes: 1),
+                        textStyle: textStyle,
+                      ),
+
+                    // Clock
+                    if (dateTimeSettings.showTimeInStatusBar)
+                      DateTimeWidget(
+                        dateTimeSettings.timeFormat,
+                        key: const Key("statusbar_clock"),
+                        updateInterval: const Duration(minutes: 1),
+                        textStyle: textStyle.copyWith(fontWeight: FontWeight.bold),
+                      ),
+                  ];
+
                   return Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      // Date
-                      if (dateTimeSettings.showDateInStatusBar)
-                        DateTimeWidget(
-                          dateTimeSettings.dateFormat,
-                          key: const Key("statusbar_date"),
-                          updateInterval: const Duration(minutes: 1),
-                          textStyle: textStyle,
-                        ),
-                      
-                      if (dateTimeSettings.showDateInStatusBar && dateTimeSettings.showTimeInStatusBar)
-                          const SizedBox(width: 16),
-
-                      // Clock
-                      if (dateTimeSettings.showTimeInStatusBar)
-                        DateTimeWidget(
-                          dateTimeSettings.timeFormat,
-                          key: const Key("statusbar_clock"),
-                          updateInterval: const Duration(minutes: 1),
-                          textStyle: textStyle.copyWith(fontWeight: FontWeight.bold),
-                        ),
-                    ]
+                      for (var i = 0; i < items.length; i++) ...[
+                        if (i > 0) const SizedBox(width: 16),
+                        items[i],
+                      ],
+                    ],
                   );
                 },
               ),

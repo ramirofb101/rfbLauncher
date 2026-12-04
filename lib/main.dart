@@ -28,6 +28,7 @@ import 'package:arclauncher/providers/settings_service.dart';
 import 'package:arclauncher/providers/brightness_service.dart';
 import 'package:arclauncher/providers/wallpaper_service.dart';
 import 'package:arclauncher/providers/watch_next_service.dart';
+import 'package:arclauncher/providers/weather_service.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -63,6 +64,10 @@ Future<void> main() async {
         ),
         ChangeNotifierProvider(
             create: (_) => BrightnessService(sharedPreferences),
+            lazy: false
+        ),
+        ChangeNotifierProvider(
+            create: (context) => WeatherService(Provider.of<SettingsService>(context, listen: false)),
             lazy: false
         ),
         ChangeNotifierProvider(

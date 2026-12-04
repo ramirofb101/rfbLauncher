@@ -1,9 +1,12 @@
 import 'package:arclauncher/providers/clock_service.dart';
 import 'package:arclauncher/providers/launcher_state.dart';
 import 'package:arclauncher/providers/settings_service.dart';
+import 'package:arclauncher/providers/weather_service.dart';
 import 'package:arclauncher/widgets/focus_aware_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:mockito/mockito.dart';
 import 'package:provider/provider.dart';
 
@@ -37,6 +40,12 @@ void main() {
           ChangeNotifierProvider<SettingsService>.value(value: settingsService),
           ChangeNotifierProvider<LauncherState>.value(value: launcherState),
           ChangeNotifierProvider<ClockService>.value(value: ClockService()),
+          ChangeNotifierProvider<WeatherService>(
+            create: (_) => WeatherService(
+              settingsService,
+              client: MockClient((_) async => http.Response('{}', 500)),
+            ),
+          ),
         ],
         child: MaterialApp(
           home: Scaffold(
@@ -46,6 +55,26 @@ void main() {
         ),
       );
     }
+
+    testWidgets('weather is hidden by default', (tester) async {
+      await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('statusbar_weather')), findsNothing);
+    });
+
+    testWidgets('weather shows the city and a placeholder until the first reading', (tester) async {
+      when(settingsService.showWeatherInStatusBar).thenReturn(true);
+      when(settingsService.weatherUnit).thenReturn(WEATHER_UNIT_CELSIUS);
+      when(settingsService.weatherCityName).thenReturn('Buenos Aires');
+
+      await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('statusbar_weather')), findsOneWidget);
+      expect(find.text('--°C'), findsOneWidget);
+      expect(find.text('Buenos Aires'), findsOneWidget);
+    });
 
     testWidgets('status bar is fully visible when neither autoHide nor hideInGrid is active', (tester) async {
       await tester.pumpWidget(createTestWidget());

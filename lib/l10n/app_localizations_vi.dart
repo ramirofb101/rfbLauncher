@@ -494,6 +494,36 @@ class AppLocalizationsVi extends AppLocalizations {
   String get networkIndicator => 'Trạng thái mạng';
 
   @override
+  String get weather => 'Thời tiết';
+
+  @override
+  String get weatherCity => 'Thành phố';
+
+  @override
+  String get weatherCityNotSet => 'Chưa đặt';
+
+  @override
+  String get weatherCelsius => 'Độ C (°C)';
+
+  @override
+  String get weatherFahrenheit => 'Độ F (°F)';
+
+  @override
+  String get weatherSearchCity => 'Tìm thành phố';
+
+  @override
+  String get weatherSearchCityHelp => 'Nhập tên thành phố rồi nhấn OK';
+
+  @override
+  String get weatherSelectCity => 'Chọn thành phố của bạn';
+
+  @override
+  String get weatherCityNotFound => 'Không tìm thấy thành phố nào. Hãy thử tên khác.';
+
+  @override
+  String get weatherSearchFailed => 'Không thể tìm thành phố. Hãy kiểm tra kết nối internet.';
+
+  @override
   String get customName => 'Tên tùy chỉnh';
 
   @override
