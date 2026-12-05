@@ -6,7 +6,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
 
 void main() {
   late SettingsService settings;
@@ -25,7 +24,9 @@ void main() {
       };
 
   setUp(() async {
-    SharedPreferencesStorePlatform.instance = InMemorySharedPreferencesStore.empty();
+    // Fresh, empty preferences for every test (getInstance() otherwise keeps
+    // the values written by the previous test).
+    SharedPreferences.setMockInitialValues({});
     settings = SettingsService(await SharedPreferences.getInstance());
     requests = [];
     service = null;

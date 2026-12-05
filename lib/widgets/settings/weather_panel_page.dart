@@ -59,10 +59,10 @@ class WeatherPanelPage extends StatelessWidget {
         title: Text(localizations.weatherSelectCity),
         children: [
           for (var i = 0; i < cities.length; i++)
-            SimpleDialogOption(
+            ListTile(
               autofocus: i == 0,
-              onPressed: () => Navigator.of(context).pop(cities[i]),
-              child: Text(cities[i].label),
+              onTap: () => Navigator.of(context).pop(cities[i]),
+              title: Text(cities[i].label),
             ),
         ],
       ),
@@ -87,10 +87,13 @@ class WeatherPanelPage extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 16),
             child: Text(message),
           ),
-          SimpleDialogOption(
-            autofocus: true,
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('OK'),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
+              autofocus: true,
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text('OK'),
+            ),
           ),
         ],
       ),
