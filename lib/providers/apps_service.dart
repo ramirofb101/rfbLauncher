@@ -239,6 +239,7 @@ class AppsService extends ChangeNotifier
     final defaultFavoriteLauncherPackageNames = [
       'com.omeda.arc',
       'com.omeda.arc.debug',
+      'com.omeda.arc.rfb',
     ];
 
     return _database.transaction(() async {

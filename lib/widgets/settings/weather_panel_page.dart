@@ -4,6 +4,7 @@ import 'package:arclauncher/providers/weather_service.dart';
 import 'package:arclauncher/widgets/rounded_switch_list_tile.dart';
 import 'package:arclauncher/widgets/settings/focusable_settings_tile.dart';
 import 'package:arclauncher/widgets/settings/settings_theme.dart';
+import 'package:arclauncher/widgets/tv_keyboard_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -17,25 +18,12 @@ class WeatherPanelPage extends StatelessWidget {
     final localizations = AppLocalizations.of(context)!;
     final weatherService = Provider.of<WeatherService>(context, listen: false);
 
-    final query = await showDialog<String>(
-      context: context,
-      builder: (context) => SimpleDialog(
-        insetPadding: const EdgeInsets.only(bottom: 120),
-        contentPadding: const EdgeInsets.all(24),
-        title: Text(localizations.weatherSearchCity),
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(bottom: 16),
-            child: Text(localizations.weatherSearchCityHelp),
-          ),
-          TextFormField(
-            autofocus: true,
-            initialValue: settings.weatherCityName ?? '',
-            keyboardType: TextInputType.text,
-            onFieldSubmitted: (value) => Navigator.of(context).pop(value),
-          ),
-        ],
-      ),
+    // Own on-screen keyboard: Flutter's text field cannot be driven with the
+    // remote on Chromecast / Google TV.
+    final query = await showTvKeyboardDialog(
+      context,
+      title: localizations.weatherCity,
+      confirmLabel: localizations.weatherSearchCity,
     );
     if (query == null || query.trim().isEmpty || !context.mounted) return;
 

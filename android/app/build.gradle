@@ -104,6 +104,9 @@ android {
             signingConfig signingConfigs.debug
         }
         release {
+            // Installs next to the official Arc Launcher (com.omeda.arc)
+            // instead of replacing it.
+            applicationIdSuffix '.rfb'
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'

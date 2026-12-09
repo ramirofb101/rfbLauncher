@@ -1,8 +1,12 @@
 name: Build test APK
 
-# Manual run (Actions tab > Build test APK > Run workflow): runs the weather tests and
-# builds a debug APK to sideload. It needs no secrets or signing keys, and installs
-# next to the regular launcher as com.omeda.arc.debug.
+# Manual run (Actions tab > Build test APK > Run workflow): runs the weather and keyboard
+# tests and builds a RELEASE APK to sideload (much faster than a debug build).
+# It installs as com.omeda.arc.rfb, next to the official Arc Launcher, and needs no secrets.
+#
+# The APK is signed with a key created on the first run and kept in the Actions cache, so
+# later builds can be installed over the previous one. If the cache expires (7 days without
+# a build) a new key is made and the old app must be uninstalled first.
 on:
   workflow_dispatch:
 
@@ -24,19 +28,49 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - name: Run weather related tests
+      - name: Run weather and keyboard tests
         # Reported in the log, but a failing test does not block the APK.
         continue-on-error: true
         run: >
           flutter test
           test/providers/weather_service_test.dart
+          test/widgets/tv_keyboard_dialog_test.dart
           test/widgets/focus_aware_app_bar_test.dart
           test/widgets/settings/status_bar_panel_page_test.dart
           test/localization_test.dart
-      - name: Build debug APK
-        run: flutter build apk --debug --flavor github
+      - name: Restore signing key
+        id: signing-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/rfb-signing
+          key: rfb-signing-key-v1
+      - name: Create signing key (first run only)
+        if: steps.signing-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/rfb-signing
+          PASS=$(openssl rand -hex 16)
+          echo "$PASS" > ~/rfb-signing/pass.txt
+          keytool -genkeypair -keystore ~/rfb-signing/rfb.jks -alias rfb \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass "$PASS" -keypass "$PASS" -dname "CN=RFB Launcher"
+      - name: Use signing key
+        run: |
+          cp ~/rfb-signing/rfb.jks android/app/upload-keystore.jks
+          PASS=$(cat ~/rfb-signing/pass.txt)
+          echo "::add-mask::$PASS"
+          echo "SIGNING_KEYSTORE_PASSWORD=$PASS" >> "$GITHUB_ENV"
+          echo "SIGNING_KEY_ALIAS=rfb" >> "$GITHUB_ENV"
+          echo "SIGNING_KEY_PASSWORD=$PASS" >> "$GITHUB_ENV"
+      - name: Build release APK
+        run: flutter build apk --release --flavor github --build-number=${{ github.run_number }}
+      - name: Collect APK
+        run: |
+          mkdir -p out
+          find build/app/outputs -name 'arc-launcher-universal-release.apk' -exec cp {} out/rfb-launcher.apk \;
+          test -f out/rfb-launcher.apk || { echo "APK not found"; find build/app/outputs -name '*.apk'; exit 1; }
+          ls -l out
       - uses: actions/upload-artifact@v4
         with:
-          name: arc-launcher-weather-apk
-          path: build/app/outputs/**/*.apk
+          name: rfb-launcher-apk
+          path: out/rfb-launcher.apk
           retention-days: 14

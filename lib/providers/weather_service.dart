@@ -8,7 +8,7 @@ import 'package:http/http.dart' as http;
 
 /// How often the current conditions are refreshed while the weather widget is
 /// enabled.
-const Duration weatherRefreshInterval = Duration(minutes: 30);
+const Duration weatherRefreshInterval = Duration(minutes: 15);
 
 /// A place returned by the city search.
 class WeatherCity {
